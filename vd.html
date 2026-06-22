@@ -1,0 +1,1534 @@
+p tục <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Chinh Phục Sự Tự Tin - Bản Thân & AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+        }
+        .card-glow:hover {
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.15), 0 8px 10px -6px rgba(124, 58, 237, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Custom Elegant Notification System (Replaces alert) -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 space-y-3 pointer-events-none"></div>
+
+    <!-- Main Navigation Bar -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 gradient-bg rounded-xl text-white shadow-md shadow-indigo-200">
+                        <i class="fas fa-seedling text-lg animate-bounce"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">BeBold!</span>
+                        <span class="hidden sm:inline-block text-xs text-slate-400 block -mt-1">Vượt Qua Sự Rụt Rè Cùng AI</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Tabs -->
+                <nav class="flex space-x-1 sm:space-x-2 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-indigo-600 shadow-sm">
+                        <i class="fas fa-compass mr-1.5"></i>Khám Phá
+                    </button>
+                    <button onclick="switchTab('tab-ai-lab')" id="btn-tab-ai-lab" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-indigo-600">
+                        <i class="fas fa-robot mr-1.5"></i>Phòng Luyện AI
+                    </button>
+                    <button onclick="switchTab('tab-quizzes')" id="btn-tab-quizzes" class="tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-indigo-600">
+                        <i class="fas fa-gamepad mr-1.5"></i>Trắc Nghiệm
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Immersive Hub -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- ================= TAB 1: DASHBOARD (UNDERSTAND & MITIGATE) ================= -->
+        <div id="tab-dashboard" class="tab-content space-y-10 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl gradient-bg text-white p-8 md:p-12 shadow-2xl">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="absolute -left-10 -bottom-20 w-60 h-60 bg-pink-500/20 rounded-full blur-2xl"></div>
+                
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Chương Trình Đồng Hành Cá Nhân</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">Vượt qua nỗi sợ,<br><span class="text-pink-200">Làm chủ tiếng nói của bạn!</span></h1>
+                    <p class="text-indigo-100 text-sm md:text-base leading-relaxed">
+                        Chào bạn! Sự rụt rè, sợ sai hay cảm giác ngập ngừng khi làm việc nhóm không phải là khuyết điểm vĩnh viễn. Đó chỉ là một thói quen tự vệ. Hãy cùng thấu hiểu và rèn luyện từng bước nhỏ để lấy lại điểm rèn luyện và kỹ năng giao tiếp xuất sắc!
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-3">
+                        <button onclick="switchTab('tab-ai-lab')" class="bg-white text-indigo-700 hover:bg-slate-50 px-5 py-2.5 rounded-xl font-bold text-sm transition-all transform hover:scale-105 shadow-lg flex items-center gap-2">
+                            <i class="fas fa-bolt"></i> Luyện tập ngay với AI
+                        </button>
+                        <a href="#biem-phap" class="border border-white/30 hover:border-white/60 bg-white/5 backdrop-blur-sm px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
+                            Xem lộ trình giải pháp <i class="fas fa-arrow-down text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid: Vấn đề & Nguyên Nhân -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Vấn đề (Left) -->
+                <div class="md:col-span-5 bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+                    <div class="flex items-center space-x-3 text-red-500">
+                        <div class="p-3 bg-red-50 rounded-xl"><i class="fas fa-exclamation-triangle text-xl"></i></div>
+                        <h3 class="font-extrabold text-xl text-slate-800">Thực Trạng Bạn Gặp Phải</h3>
+                    </div>
+                    <div class="p-5 bg-rose-50/50 rounded-xl border border-rose-100 text-slate-700 space-y-3 text-sm leading-relaxed">
+                        <p class="font-semibold text-rose-800">Cảm giác lo lắng vô hình:</p>
+                        <p>Em luôn cảm thấy một sự rụt rè và sợ sai bao trùm mỗi khi chuẩn bị phát biểu. Sự ngập ngừng này dẫn đến việc luôn im lặng, ngại tham gia làm việc nhóm.</p>
+                        <div class="h-px bg-rose-100 my-2"></div>
+                        <p class="font-semibold text-rose-800">Hậu quả trực tiếp:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>Bị mất các điểm rèn luyện tích cực trên lớp.</li>
+                            <li>Kỹ năng giao tiếp ngày càng suy giảm do ít va chạm.</li>
+                            <li>Bỏ lỡ cơ hội khẳng định năng lực cá nhân.</li>
+                        </ul>
+                    </div>
+                    <!-- Fun progress -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-semibold text-slate-500">
+                            <span>Sự tự tin hiện tại</span>
+                            <span id="overallConfidenceScore">30%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div id="confidenceBar" class="bg-gradient-to-r from-red-400 to-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nguyên nhân (Right) -->
+                <div class="md:col-span-7 bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+                    <div class="flex items-center space-x-3 text-indigo-600">
+                        <div class="p-3 bg-indigo-50 rounded-xl"><i class="fas fa-magnifying-glass text-xl"></i></div>
+                        <h3 class="font-extrabold text-xl text-slate-800">3 Rào Cản Lớn Nhất</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Card 1 -->
+                        <div class="p-4 bg-slate-50 rounded-xl hover:bg-indigo-50/30 transition-all border border-slate-100 space-y-2">
+                            <span class="text-2xl">🧠</span>
+                            <h4 class="font-bold text-sm text-slate-800">Tâm lý sợ sai</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Lo sợ đưa ra câu trả lời không đúng, tự suy nghĩ tiêu cực rằng mọi người sẽ phán xét, chê cười.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="p-4 bg-slate-50 rounded-xl hover:bg-indigo-50/30 transition-all border border-slate-100 space-y-2">
+                            <span class="text-2xl">👥</span>
+                            <h4 class="font-bold text-sm text-slate-800">Áp lực đám đông</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Khi thấy xung quanh các bạn quá xuất sắc, giỏi giang, bản thân tự ti, thấy mình lép vế và tự thu mình lại.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="p-4 bg-slate-50 rounded-xl hover:bg-indigo-50/30 transition-all border border-slate-100 space-y-2">
+                            <span class="text-2xl">🗣️</span>
+                            <h4 class="font-bold text-sm text-slate-800">Diễn đạt kém</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Chưa biết sắp xếp ý tứ trong đầu sao cho mạch lạc, lo sợ nói vấp, túng túng rồi bị ngượng trước mọi người.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Why Analysis Timeline (Interactive Map) -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Kỹ thuật quản trị</span>
+                    <h3 class="font-extrabold text-2xl text-slate-800">Phân Tích Bằng Mô Hình 5 Why</h3>
+                    <p class="text-slate-500 text-sm">Đi tìm nguyên nhân gốc rễ bằng cách liên tục đặt câu hỏi vì sao. Nhấp vào các bước để khám phá!</p>
+                </div>
+
+                <div class="relative border-l-2 border-indigo-100 ml-4 md:ml-8 space-y-8 py-2">
+                    <!-- Why 1 -->
+                    <div class="relative pl-6 md:pl-10 group cursor-pointer" onclick="toggleWhy(1)">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white bg-indigo-500 group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 group-hover:border-indigo-200 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-xs text-indigo-600 uppercase tracking-wider">Why 1: Hiện tượng bề nổi</span>
+                                <i class="fas fa-chevron-down text-xs text-slate-400" id="why-icon-1"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 mt-1">Vì sao bạn lại luôn im lặng và sợ phát biểu, làm việc nhóm?</h4>
+                            <p class="text-sm text-slate-600 mt-2 hidden" id="why-ans-1">
+                                <strong class="text-indigo-600">Trả lời:</strong> Vì bạn cảm thấy rụt rè, tự ti và có một nỗi sợ hãi lớn đối với việc "nói sai" trước mặt người khác.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Why 2 -->
+                    <div class="relative pl-6 md:pl-10 group cursor-pointer" onclick="toggleWhy(2)">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white bg-indigo-400 group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 group-hover:border-indigo-200 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-xs text-indigo-500 uppercase tracking-wider">Why 2: Cơ chế phòng vệ</span>
+                                <i class="fas fa-chevron-down text-xs text-slate-400" id="why-icon-2"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 mt-1">Vì sao bạn lại sợ sai và thiếu tự tin đến như vậy?</h4>
+                            <p class="text-sm text-slate-600 mt-2 hidden" id="why-ans-2">
+                                <strong class="text-indigo-500">Trả lời:</strong> Vì bạn lo lắng rằng ý kiến của mình không đủ tốt, sợ bị bạn bè đánh giá, phán xét hoặc chê bai nếu lỡ lời.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Why 3 -->
+                    <div class="relative pl-6 md:pl-10 group cursor-pointer" onclick="toggleWhy(3)">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white bg-purple-500 group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 group-hover:border-purple-200 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-xs text-purple-600 uppercase tracking-wider">Why 3: Tiêu điểm đánh giá</span>
+                                <i class="fas fa-chevron-down text-xs text-slate-400" id="why-icon-3"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 mt-1">Vì sao bạn lại quá bận tâm đến việc bị người khác phán xét hay đánh giá?</h4>
+                            <p class="text-sm text-slate-600 mt-2 hidden" id="why-ans-3">
+                                <strong class="text-purple-600">Trả lời:</strong> Vì bạn chưa có sự tin tưởng vào năng lực, kiến thức của bản thân, đồng thời quá chú trọng vào phản ứng của người xung quanh thay vì tập trung vào giá trị đóng góp thực tế.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Why 4 -->
+                    <div class="relative pl-6 md:pl-10 group cursor-pointer" onclick="toggleWhy(4)">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white bg-pink-500 group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 group-hover:border-pink-200 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-xs text-pink-600 uppercase tracking-wider">Why 4: Thiếu hụt trải nghiệm</span>
+                                <i class="fas fa-chevron-down text-xs text-slate-400" id="why-icon-4"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 mt-1">Vì sao bạn lại thiếu tin tưởng vào năng lực của bản thân và thiếu kinh nghiệm xử lý tình huống?</h4>
+                            <p class="text-sm text-slate-600 mt-2 hidden" id="why-ans-4">
+                                <strong class="text-pink-600">Trả lời:</strong> Vì từ trước đến nay, bạn rất ít khi chủ động bước ra khỏi vùng an toàn để tự rèn luyện, chuẩn bị bài kỹ lưỡng hoặc tham gia vào các hoạt động đội nhóm mang tính tương tác cao.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Why 5 -->
+                    <div class="relative pl-6 md:pl-10 group cursor-pointer" onclick="toggleWhy(5)">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white bg-red-500 group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-rose-50 p-5 rounded-xl border border-rose-100 group-hover:border-rose-300 transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-xs text-rose-600 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fas fa-bullseye text-red-500"></i> Why 5: Nguyên nhân gốc rễ
+                                </span>
+                                <i class="fas fa-chevron-down text-xs text-rose-400" id="why-icon-5"></i>
+                            </div>
+                            <h4 class="font-bold text-rose-900 mt-1">Vì sao bạn lại ít khi bước ra khỏi vùng an toàn và lười rèn luyện chủ động?</h4>
+                            <p class="text-sm text-rose-800 mt-2 hidden" id="why-ans-5">
+                                <strong class="text-red-600">Trả lời:</strong> Do <strong>tâm lý bảo thủ an toàn</strong> (sợ rủi ro tâm lý) đã hình thành thói quen né tránh từ lâu. Bạn chưa có một phương pháp chuẩn bị tư duy/kiến thức đúng đắn trước mỗi buổi học và đặc biệt là <strong>thiếu một môi trường rèn luyện áp lực thấp</strong> để làm quen với việc chia sẻ quan điểm cá nhân từ những bước đi nhỏ nhất.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biện pháp khắc phục (Checklist Interactive) -->
+            <div id="biem-phap" class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-8">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">Lộ trình giải pháp</span>
+                        <h3 class="font-extrabold text-2xl text-slate-800">4 Biện Pháp Vàng Để Khắc Phục</h3>
+                        <p class="text-slate-500 text-sm">Tích lũy kinh nghiệm bằng cách đánh dấu vào các thử thách bạn cam kết thực hiện.</p>
+                    </div>
+                    <!-- Checklist score -->
+                    <div class="bg-indigo-50 border border-indigo-100 px-4 py-3 rounded-xl text-center min-w-[120px]">
+                        <span class="block text-xs font-semibold text-indigo-500 uppercase">Hoàn thành</span>
+                        <span id="solutionProgress" class="text-2xl font-black text-indigo-700">0/4</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Biện pháp 1 -->
+                    <label class="flex items-start p-5 bg-slate-50 hover:bg-slate-100/50 rounded-xl cursor-pointer transition-all border border-slate-100 select-none">
+                        <input type="checkbox" onchange="updateSolutionProgress()" class="solution-check mt-1 mr-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-5 h-5">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                <span class="text-indigo-500"><i class="fas fa-face-grimace"></i></span> Đối mặt với sự sợ hãi
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Chấp nhận cảm giác run rẩy ban đầu. Xem sự sợ hãi là tín hiệu cho thấy bạn đang phát triển vượt lên khỏi giới hạn cũ.</p>
+                        </div>
+                    </label>
+
+                    <!-- Biện pháp 2 -->
+                    <label class="flex items-start p-5 bg-slate-50 hover:bg-slate-100/50 rounded-xl cursor-pointer transition-all border border-slate-100 select-none">
+                        <input type="checkbox" onchange="updateSolutionProgress()" class="solution-check mt-1 mr-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-5 h-5">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                <span class="text-indigo-500"><i class="fas fa-brain"></i></span> Thay đổi tư duy cách nhìn
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Chuyển từ "Tôi sợ nói sai làm trò cười" sang "Tôi đóng góp góc nhìn cá nhân của mình để hoàn thiện bài học chung."</p>
+                        </div>
+                    </label>
+
+                    <!-- Biện pháp 3 -->
+                    <label class="flex items-start p-5 bg-slate-50 hover:bg-slate-100/50 rounded-xl cursor-pointer transition-all border border-slate-100 select-none">
+                        <input type="checkbox" onchange="updateSolutionProgress()" class="solution-check mt-1 mr-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-5 h-5">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                <span class="text-indigo-500"><i class="fas fa-book-open"></i></span> Chuẩn bị kỹ trước khi đến lớp
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Đọc bài trước ở nhà, tự viết ra giấy nháp 2 câu hỏi hoặc 2 nhận định có giá trị về bài học để tự tin giơ tay.</p>
+                        </div>
+                    </label>
+
+                    <!-- Biện pháp 4 -->
+                    <label class="flex items-start p-5 bg-slate-50 hover:bg-slate-100/50 rounded-xl cursor-pointer transition-all border border-slate-100 select-none">
+                        <input type="checkbox" onchange="updateSolutionProgress()" class="solution-check mt-1 mr-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-5 h-5">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                <span class="text-indigo-500"><i class="fas fa-heartbeat"></i></span> Quản lý cảm xúc tốt
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Áp dụng nhịp thở hộp 4-4-4 (Hít vào 4 giây, giữ 4 giây, thở ra 4 giây) ngay trước khi giơ tay để điều hòa tim mạch.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 2: AI SPEAKING LAB ================= -->
+        <div id="tab-ai-lab" class="tab-content space-y-8 hidden animate-fade-in">
+            <!-- Laboratory Intro -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col md:flex-row items-center gap-6">
+                <div class="p-4 bg-indigo-50 rounded-2xl text-indigo-600 text-3xl">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="space-y-1 text-center md:text-left flex-grow">
+                    <h3 class="font-extrabold text-xl text-slate-800">Môi Trường Thử Nghiệm Áp Lực Thấp</h3>
+                    <p class="text-slate-500 text-sm">Nơi bạn rèn luyện chuẩn bị ý kiến cá nhân và trò chuyện cùng Trợ lý Gemini để quen dần với sự chủ động.</p>
+                </div>
+                <!-- API Key Control (Optional for user customization) -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleApiModal()" class="text-xs text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fas fa-key"></i> Tùy chỉnh API Key (Nếu có)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Double tool grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Tool 1: Idea Refiner (Left) -->
+                <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 text-indigo-600">
+                            <span class="text-2xl">✨</span>
+                            <h4 class="font-extrabold text-lg text-slate-800">Trợ Lý Sắp Xếp Ý Tưởng</h4>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Bạn đang có một ý nghĩ trong đầu nhưng nó lộn xộn, lúng túng? Hãy gõ tùy ý vào đây (kể cả những từ "ờ, thì, mà, là..."). Gemini sẽ biên soạn lại thành một đoạn phát biểu lưu loát, đầy tự tin.
+                        </p>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-600 block">Ý tưởng lộn xộn của bạn:</label>
+                            <textarea id="refinerInput" rows="4" class="w-full text-sm p-4 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl outline-none transition" placeholder="Ví dụ: em muốn phát biểu là bài tập này... ừm... hơi dài... nhưng mà nó cũng có phần hay mà em chưa hiểu rõ lắm ở đoạn code..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 space-y-4">
+                        <div class="flex gap-2">
+                            <button onclick="processIdeaRefinement()" id="refineBtn" class="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-3 rounded-xl hover:opacity-95 transition flex items-center justify-center gap-2 text-sm shadow-md">
+                                <i class="fas fa-magic"></i> Sắp xếp & Làm mượt ý tưởng
+                            </button>
+                            <button onclick="clearRefiner()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 transition text-sm">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+
+                        <!-- Result Section -->
+                        <div id="refinerResultBox" class="hidden p-5 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-4">
+                            <div class="flex justify-between items-center border-b border-indigo-100/50 pb-2">
+                                <span class="text-xs font-bold text-indigo-700 uppercase tracking-wide">💡 Kết quả hoàn chỉnh:</span>
+                                <div class="flex gap-1">
+                                    <button onclick="speakText()" id="ttsBtn" class="text-xs text-indigo-600 hover:bg-indigo-100 px-2.5 py-1 rounded-md transition flex items-center gap-1.5 font-semibold">
+                                        <i class="fas fa-volume-up"></i> Nghe đọc (TTS)
+                                    </button>
+                                    <button onclick="saveToConfidenceDiary()" class="text-xs text-emerald-600 hover:bg-emerald-50 px-2.5 py-1 rounded-md transition flex items-center gap-1.5 font-semibold">
+                                        <i class="fas fa-bookmark"></i> Lưu nhật ký
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="refinedOutputText" class="text-sm text-slate-700 leading-relaxed italic"></p>
+                            <!-- Audio Playback Container -->
+                            <div id="audioPlayerContainer" class="hidden flex items-center gap-3 bg-white p-3 rounded-xl border border-indigo-100">
+                                <span class="text-xs text-indigo-500 font-bold"><i class="fas fa-headphones"></i> Giọng đọc AI:</span>
+                                <audio id="aiAudioPlayer" controls class="h-8 flex-grow text-xs"></audio>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Dialogue Simulator (Right) -->
+                <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 text-pink-600">
+                            <span class="text-2xl">💬</span>
+                            <h4 class="font-extrabold text-lg text-slate-800">Giả Lập Hội Thoại Phản Xạ</h4>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Bắt đầu một đoạn hội thoại tương tác an toàn. Gemini sẽ đóng vai người khác trong trường học/nhóm làm việc và đặt câu hỏi nhẹ nhàng để gợi mở bạn trả lời.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-500 uppercase">1. Chọn bối cảnh:</label>
+                                <select id="simulationScenario" class="w-full text-xs p-2.5 border border-slate-200 rounded-lg outline-none bg-white">
+                                    <option value="phát biểu trước lớp học đại học">Phát biểu trước lớp</option>
+                                    <option value="đóng góp ý kiến thảo luận nhóm">Thảo luận làm việc nhóm</option>
+                                    <option value="bắt chuyện với người bạn mới quen">Giao lưu kết bạn mới</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-500 uppercase">2. Chọn giọng điệu của AI:</label>
+                                <select id="aiPersona" class="w-full text-xs p-2.5 border border-slate-200 rounded-lg outline-none bg-white">
+                                    <option value="một người bạn thân thiện, ấm áp và nâng đỡ">Bạn bè thân thiện</option>
+                                    <option value="một thầy giáo lịch sự, kiên nhẫn và ôn hòa">Thầy giáo bao dung</option>
+                                    <option value="một trưởng nhóm năng nổ nhưng biết lắng nghe">Trưởng nhóm thấu hiểu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Chat Area -->
+                        <div class="border border-slate-100 rounded-xl overflow-hidden bg-slate-50 flex flex-col h-[280px]">
+                            <!-- Chat Messages Scroll Container -->
+                            <div id="simChatHistory" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs leading-relaxed">
+                                <div class="bg-indigo-50 text-indigo-800 p-3 rounded-xl max-w-[85%] self-start shadow-sm">
+                                    Chào bạn! Hãy chọn bối cảnh và nhấp <strong>"Bắt đầu giả lập"</strong> phía dưới. Tôi sẽ hỗ trợ bạn thực hành từng bước một nhé!
+                                </div>
+                            </div>
+                            <!-- Chat Input inside simulator -->
+                            <div class="p-2.5 bg-white border-t border-slate-100 flex items-center gap-2">
+                                <input type="text" id="simUserInput" class="flex-grow text-xs p-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-pink-500" placeholder="Gõ câu trả lời của bạn ở đây..." disabled>
+                                <button onclick="sendSimulationMessage()" id="simSendBtn" class="bg-pink-600 text-white p-2.5 rounded-lg hover:opacity-90 transition w-9 h-9 flex items-center justify-center shadow-md shadow-pink-100" disabled>
+                                    <i class="fas fa-paper-plane text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-2">
+                        <button onclick="startSimulationSession()" id="simStartBtn" class="flex-grow bg-slate-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-slate-800 transition flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-play"></i> Khởi Động Buổi Luyện Tập
+                        </button>
+                        <button onclick="resetSimulationSession()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-xl transition text-sm">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confidence Speech Diary (LocalStorage persistence) -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                    <h4 class="font-extrabold text-lg text-slate-800 flex items-center gap-2">
+                        <span class="text-emerald-500"><i class="fas fa-bookmark"></i></span> Nhật Ký Phát Biểu Tự Tin
+                    </h4>
+                    <button onclick="clearConfidenceDiary()" class="text-xs text-red-500 hover:underline">Xóa tất cả nhật ký</button>
+                </div>
+                <p class="text-xs text-slate-500">Các phát biểu của bạn sau khi được AI xử lý tối ưu sẽ được lưu trữ tại đây làm tư liệu tham khảo ôn tập trước giờ lên lớp học.</p>
+                
+                <div id="diaryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic Items Go Here -->
+                    <div class="col-span-full text-center py-6 text-slate-400 text-xs italic">
+                        Chưa có câu phát biểu nào được lưu trữ. Hãy tinh chỉnh ý tưởng của bạn và nhấn "Lưu nhật ký"!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB 3: QUIZZES & GAME ================= -->
+        <div id="tab-quizzes" class="tab-content space-y-12 hidden animate-fade-in">
+            <!-- Part 1: Interactive Practice Scenarios (Trắc nghiệm thực tế) -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Phần 1: Trắc Nghiệm Phản Xạ</span>
+                    <h3 class="font-extrabold text-2xl text-slate-800">1. Đưa Ra Quyết Định Đúng Lúc</h3>
+                    <p class="text-slate-500 text-sm">Khi các tình huống thường gặp diễn ra trên lớp hoặc trong nhóm, bạn nên giải quyết thế nào để phá vỡ rào cản?</p>
+                </div>
+
+                <!-- Scenario Quiz Container -->
+                <div id="scenarioQuizContainer" class="space-y-6">
+                    <!-- Questions will be generated dynamically by JS to handle premium layout, states, and clear explanations -->
+                </div>
+
+                <!-- Quiz Progress & Submit -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-100">
+                    <span class="text-xs text-slate-500" id="scenarioQuizTracker">Câu hỏi 1 / 5</span>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <button onclick="nextScenarioQuestion()" id="scenarioNextBtn" class="flex-grow sm:flex-none bg-indigo-600 text-white font-bold px-6 py-2.5 rounded-xl hover:bg-indigo-700 transition text-sm flex items-center justify-center gap-1.5 shadow-md shadow-indigo-100">
+                            Tiế
+            <!-- Part 2: Confidence Assessment (Đánh giá mức độ Tự tin - Tự ti) -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm space-y-8">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-pink-600 bg-pink-50 px-3 py-1 rounded-full uppercase">Phần 2: Thước Đo Bản Thân</span>
+                    <h3 class="font-extrabold text-2xl text-slate-800">2. Đánh Giá Mức Độ Tự Tin Thật Sự</h3>
+                    <p class="text-slate-500 text-sm">Hãy trả lời chân thực các câu hỏi khảo sát hành vi dưới đây để xem bạn đang thiên về Tự tin hay Tự ti nhé.</p>
+                </div>
+
+                <!-- Assessment Quiz Flow -->
+                <div id="assessmentQuizContainer" class="space-y-6">
+                    <!-- Dynamic rendering of 4 questions -->
+                </div>
+
+                <!-- Action Button -->
+                <div class="pt-6 border-t border-slate-100 text-center">
+                    <button onclick="calculateAssessmentResult()" class="bg-slate-900 text-white font-bold px-8 py-3 rounded-xl hover:bg-slate-800 transition text-sm shadow-xl inline-flex items-center gap-2">
+                        <i class="fas fa-chart-line"></i> Phân Tích Kết Quả Chỉ Số
+                    </button>
+                </div>
+
+                <!-- Beautiful Result Display Panel (Hidden initially) -->
+                <div id="assessmentResultPanel" class="hidden p-6 sm:p-8 rounded-2xl border bg-slate-50 transition-all duration-500 space-y-6">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-200 pb-6">
+                        <div class="space-y-2 text-center md:text-left">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Kết quả chỉ số tự tin</span>
+                            <h4 id="assessmentStatusTitle" class="text-2xl font-black text-slate-800">Đang chuẩn bị phân tích...</h4>
+                            <p id="assessmentStatusDesc" class="text-sm text-slate-500 max-w-lg"></p>
+                        </div>
+                        <div class="relative w-32 h-32 flex items-center justify-center">
+                            <!-- Circular Progress Graphic -->
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="64" cy="64" r="50" stroke="#e2e8f0" stroke-width="8" fill="transparent"></circle>
+                                <circle id="circularProgressStroke" cx="64" cy="64" r="50" stroke="#4f46e5" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="314.16" fill="transparent" class="transition-all duration-1000"></circle>
+                            </svg>
+                            <span id="circularProgressText" class="absolute font-black text-2xl text-slate-800">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Explanation Based on Response Score -->
+                    <div class="p-5 bg-white rounded-xl border border-slate-100 text-slate-700 text-sm leading-relaxed space-y-4">
+                        <h5 class="font-bold text-slate-800 flex items-center gap-1.5"><i class="fas fa-lightbulb text-amber-500"></i> Lời khuyên thiết thực dành riêng cho bạn:</h5>
+                        <p id="assessmentStatusDetailedFeedback"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom API Key Configuration Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 m-4 shadow-2xl border border-slate-100 space-y-5 transform scale-95 transition-transform duration-300" id="apiKeyModalBody">
+            <div class="flex justify-between items-center">
+                <h3 class="font-extrabold text-lg text-slate-800 flex items-center gap-2">
+                    <span class="text-indigo-600"><i class="fas fa-key"></i></span> Cấu Hình API Key Gemini
+                </h3>
+                <button onclick="toggleApiModal()" class="text-slate-400 hover:text-slate-600 transition p-1"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Ứng dụng sử dụng mô hình trí tuệ nhân tạo Gemini để hỗ trợ tối ưu các câu phát biểu của bạn. Nếu có nhu cầu bảo mật dữ liệu cá nhân tối ưu, bạn có thể bổ sung API Key của riêng mình tại đây. Nếu không, Canvas sẽ tự động cấu hình cho bạn trong quá trình sử dụng.
+            </p>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-600">Nhập API Key của bạn:</label>
+                <div class="relative flex items-center">
+                    <input type="password" id="userApiKeyInput" class="w-full text-sm p-3 pl-10 border border-slate-200 rounded-xl focus:border-indigo-500 focus:outline-none" placeholder="AIzaSy...">
+                    <i class="fas fa-lock absolute left-4 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button onclick="saveCustomApiKey()" class="flex-grow bg-indigo-600 text-white font-bold py-2.5 rounded-xl hover:bg-indigo-700 transition text-sm">Lưu cấu hình</button>
+                <button onclick="toggleApiModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition text-sm">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-6 mt-12 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© 2026 Hành Trình Chinh Phục Sự Tự Tin. Được thiết kế với mục tiêu bảo vệ sức khỏe tinh thần và rèn luyện kỹ năng mềm.</p>
+            <p class="flex justify-center items-center gap-1.5">
+                Sử dụng công nghệ <i class="fas fa-robot text-indigo-500"></i> Gemini API & <i class="fas fa-heart text-pink-500"></i> Sự Rèn Luyện Bản Thân.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Logic JavaScript & Interactive States -->
+    <script>
+        // Core states
+        let globalApiKey = ""; // Dynamically populated by UI or User override
+        let confidenceDiary = [];
+        let simulationHistory = [];
+        let activeTab = "tab-dashboard";
+        
+        // Setup scenarios and questions data
+        const scenarioQuestions = [
+            {
+                id: 1,
+                question: "Khi biết câu trả lời nhưng ngại phát biểu, bạn nên làm gì?",
+                options: [
+                    { key: "A", text: "Tiếp tục im lặng để tránh sai.", desc: "Hành vi tránh né củng cố thêm nỗi sợ và tâm lý tự ti. Tránh được rủi ro nhỏ nhưng mất cơ hội phát triển." },
+                    { key: "B", text: "Giơ tay phát biểu dù chưa chắc chắn hoàn toàn.", desc: "Quyết định tuyệt vời! Sai là điều bình thường, giơ tay giúp bộ não làm quen với phản xạ giao tiếp chủ động.", isCorrect: true },
+                    { key: "C", text: "Đợi người khác trả lời rồi mới nói.", desc: "Đây là cách an toàn nhưng giảm tính tương tác, làm bạn mất đi tính tiên phong phong thái dẫn dắt." }
+                ]
+            },
+            {
+                id: 2,
+                question: "Để giảm nỗi sợ khi nói trước đám đông, bạn nên:",
+                options: [
+                    { key: "A", text: "Tránh mọi cơ hội phát biểu.", desc: "Càng tránh né thì nỗi sợ càng lớn dần. Hãy bước từng bước nhỏ từ trong nhóm." },
+                    { key: "B", text: "Luyện tập nói trước gương hoặc với bạn bè.", desc: "Chính xác! Luyện tập trong không gian riêng tạo môi trường áp lực thấp để điều chỉnh ngữ điệu, tư thế.", isCorrect: true },
+                    { key: "C", text: "Chỉ phát biểu khi bị gọi tên.", desc: "Bị động không giúp bạn tăng chỉ số tự tin tự thân. Hãy tập chuẩn bị ý kiến để sẵn sàng chủ động." }
+                ]
+            },
+            {
+                id: 3,
+                question: "Nếu phát biểu sai trước lớp, bạn nên nghĩ thế nào?",
+                options: [
+                    { key: "A", text: "Mình thật kém cỏi.", desc: "Tự phê bình quá mức làm tê liệt ý chí. Mọi người hiếm khi phán xét bạn như bạn tự tưởng tượng đâu." },
+                    { key: "B", text: "Sai là cơ hội để học hỏi và sửa chữa.", desc: "Tư duy phát triển xuất sắc! Lỗi sai ghi nhớ lâu hơn và giúp bạn nâng cấp tư duy của chính mình ngay lập tức.", isCorrect: true },
+                    { key: "C", text: "Từ nay không phát biểu nữa.", desc: "Lựa chọn từ bỏ khiến bạn mãi kẹt trong vòng tròn an toàn yếu ớt. Hãy kiên nhẫn hơn với bản thân." }
+                ]
+            },
+            {
+                id: 4,
+                question: "Mục tiêu phù hợp để cải thiện kỹ năng giao tiếp là:",
+                options: [
+                    { key: "A", text: "Mỗi tuần phát biểu ít nhất 1 lần.", desc: "Mục tiêu nhỏ, cụ thể (KPI thấp) dễ đo lường, giảm tải áp lực tâm lý cực kỳ hiệu quả.", isCorrect: true },
+                    { key: "B", text: "Không phát biểu để tránh áp lực.", desc: "Tránh áp lực hoàn toàn không rèn luyện được tính dẻo dai tinh thần." },
+                    { key: "C", text: "Chỉ nói khi thật cần thiết.", desc: "Khái niệm 'thật cần thiết' thường mơ hồ và dễ là cái cớ để tiếp tục trì hoãn." }
+                ]
+            },
+            {
+                id: 5,
+                question: "Khi tham gia thảo luận nhóm, bạn nên:",
+                options: [
+                    { key: "A", text: "Ngồi nghe hoàn toàn.", desc: "Lắng nghe là tốt, nhưng im lặng hoàn toàn làm bạn mất điểm đóng góp nhóm." },
+                    { key: "B", text: "Đóng góp ít nhất một ý kiến của mình.", desc: "Ý kiến nhỏ hữu ích! Thể hiện sự tôn trọng dự án chung và xây dựng vị trí của bạn trong nhóm.", isCorrect: true },
+                    { key: "C", text: "Để người khác quyết định.", desc: "Bỏ cuộc khiến bạn mất đi tiếng nói và quyền kiểm soát kết quả rèn luyện." }
+                ]
+            }
+        ];
+
+        const assessmentQuestions = [
+            {
+                id: 1,
+                question: "Khi giáo viên hoặc cấp trên đặt câu hỏi trước đám đông, bạn thường:",
+                options: [
+                    { score: 3, text: "A. Tự tin trả lời ngay lập tức.", type: "confident" },
+                    { score: 2, text: "B. Muốn trả lời nhưng còn ngần ngại một chút.", type: "neutral" },
+                    { score: 1, text: "C. Biết đáp án nhưng sợ sai nên im lặng hoàn toàn.", type: "shy" }
+                ]
+            },
+            {
+                id: 2,
+                question: "Khi gặp một người lạ trong buổi sinh hoạt chung, bạn thường:",
+                options: [
+                    { score: 3, text: "A. Chủ động mỉm cười và bắt chuyện trước.", type: "confident" },
+                    { score: 2, text: "B. Chờ người khác mở lời trước rồi mới trò chuyện thoải mái.", type: "neutral" },
+                    { score: 1, text: "C. Tránh giao tiếp tối đa nếu không thật sự cần thiết.", type: "shy" }
+                ]
+            },
+            {
+                id: 3,
+                question: "Khi cần phát biểu ý kiến thảo luận trong nhóm, bạn cảm thấy:",
+                options: [
+                    { score: 3, text: "A. Thoải mái chia sẻ, không bận tâm quá mức.", type: "confident" },
+                    { score: 2, text: "B. Hơi lo lắng một chút nhưng vẫn cố gắng đóng góp.", type: "neutral" },
+                    { score: 1, text: "C. Rất lo sợ bị đánh giá hoặc chê cười nên né tránh.", type: "shy" }
+                ]
+            },
+            {
+                id: 4,
+                question: "Nếu chẳng may nói vấp hoặc nói sai trước đám đông, bạn thường:",
+                options: [
+                    { score: 3, text: "A. Bình tĩnh cười nhẹ rồi xin phép sửa lại ngay.", type: "confident" },
+                    { score: 2, text: "B. Hơi ngại ngùng đỏ mặt một chút nhưng vẫn tiếp tục hoàn thành.", type: "neutral" },
+                    { score: 1, text: "C. Xấu hổ vô cùng, muốn im lặng và ghét lần phát biểu sau.", type: "shy" }
+                ]
+            }
+        ];
+
+        // Track user choices in Quizzes
+        let currentScenarioIndex = 0;
+        let selectedScenarioAnswers = {};
+        let selectedAssessmentAnswers = {};
+
+        // On Load Initializations
+        window.onload = function() {
+            loadConfidenceDiary();
+            initializeScenarioQuiz();
+            initializeAssessmentQuiz();
+            updateConfidenceStats();
+            
+            // Welcome Notification
+            showToast("Chào bạn! Hãy cùng BeBold! thiết lập hành trình bứt phá của mình.", "indigo");
+        }
+
+        // Tab Switch Management
+        function switchTab(tabId) {
+            // Update UI tabs state
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-indigo-600";
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            document.getElementById(`btn-${tabId}`).className = "tab-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-indigo-600 shadow-sm";
+            document.getElementById(tabId).classList.remove('hidden');
+            activeTab = tabId;
+        }
+
+        // STEAMING_CHUNK: Managing Interactive Dashboard & 5 Why Accordions...
+        // 5 Why Accordion Toggle
+        function toggleWhy(stepNum) {
+            const answerBox = document.getElementById(`why-ans-${stepNum}`);
+            const icon = document.getElementById(`why-icon-${stepNum}`);
+            
+            if (answerBox.classList.contains('hidden')) {
+                answerBox.classList.remove('hidden');
+                answerBox.classList.add('animate-fade-in');
+                icon.className = "fas fa-chevron-up text-xs text-indigo-600";
+            } else {
+                answerBox.classList.add('hidden');
+                icon.className = "fas fa-chevron-down text-xs text-slate-400";
+            }
+        }
+
+        // Solutions checklist count update
+        function updateSolutionProgress() {
+            const checks = document.querySelectorAll('.solution-check');
+            let completed = 0;
+            checks.forEach(chk => { if (chk.checked) completed++; });
+            
+            document.getElementById('solutionProgress').innerText = `${completed}/4`;
+            
+            // Dynamic confidence update on dashboard
+            let currentBase = 30; // base score 30%
+            let addedScore = completed * 15; // +15% per check
+            let total = Math.min(100, currentBase + addedScore);
+            
+            document.getElementById('overallConfidenceScore').innerText = `${total}%`;
+            document.getElementById('confidenceBar').style.width = `${total}%`;
+            
+            if (completed === 4) {
+                showToast("Xuất sắc! Bạn đã cam kết hoàn thành mọi hành động thiết thực vượt khó rụt rè!", "success");
+            }
+        }
+
+        // Robust Gemini API Gateway with Exponential Backoff
+        async function fetchGeminiAPI(payload, customUrl = null) {
+            const currentKey = globalApiKey || ""; // Canvas auto-injects if left empty, but user key has priority
+            const apiUrl = customUrl ? customUrl : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${currentKey}`;
+
+            let delay = 1000;
+            const maxRetries = 4;
+
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429) {
+                        // Throttled: Exponential backoff
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    if (attempt === maxRetries) {
+                        console.error("Gemini API calling failed after max retries:", error);
+                        throw error;
+                    }
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Tinh chỉnh Ý tưởng (Idea Refinement Function)
+        async function processIdeaRefinement() {
+            const text = document.getElementById('refinerInput').value.trim();
+            if (!text) {
+                showToast("Vui lòng nhập ý tưởng lộn xộn của bạn trước!", "warning");
+                return;
+            }
+
+            const refineBtn = document.getElementById('refineBtn');
+            const resultBox = document.getElementById('refinerResultBox');
+            const outputText = document.getElementById('refinedOutputText');
+            const audioContainer = document.getElementById('audioPlayerContainer');
+
+            // Set Loading UI
+            refineBtn.disabled = true;
+            refineBtn.innerHTML = `<i class="fas fa-spinner animate-spin"></i> Đang sắp xếp tinh tế...`;
+            resultBox.classList.add('hidden');
+            audioContainer.classList.add('hidden');
+
+            const systemPrompt = "Bạn là một huấn luyện viên giao tiếp tự tin. Hãy sửa lại đoạn phát biểu lộn xộn, túng túng sau đây thành một đoạn trình bày tự tin, mạch lạc, xúc tích trước lớp học hoặc hội nhóm. Giữ nguyên ý gốc nhưng làm nó trông chuyên nghiệp, bắt đầu trực diện bằng các trạng từ hoặc kết nối tự tin. Chỉ trả về duy nhất kết quả đoạn phát biểu hoàn chỉnh đã sửa, không thêm lời dẫn giải hay phân tích dài dòng.";
+            const userPrompt = `Đoạn phát biểu cần sửa: "${text}"`;
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const result = await fetchGeminiAPI(payload);
+                const candidateText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (candidateText) {
+                    outputText.innerText = candidateText.replace(/^"|"$/g, ''); // Clean double quotes if model outputs them
+                    resultBox.classList.remove('hidden');
+                    resultBox.classList.add('animate-fade-in');
+                    showToast("Sắp xếp ý tưởng thành công!", "success");
+                } else {
+                    throw new Error("Không thể trích xuất nội dung từ phản hồi của Gemini.");
+                }
+            } catch (err) {
+                showToast("Không kết nối được dịch vụ AI. Hãy kiểm tra lại kết nối mạng của bạn.", "danger");
+            } finally {
+                refineBtn.disabled = false;
+                refineBtn.innerHTML = `<i class="fas fa-magic"></i> Sắp xếp & Làm mượt ý tưởng`;
+            }
+        }
+
+        function clearRefiner() {
+            document.getElementById('refinerInput').value = "";
+            document.getElementById('refinerResultBox').classList.add('hidden');
+            document.getElementById('audioPlayerContainer').classList.add('hidden');
+        }
+
+        // STEAMING_CHUNK: Integrating TTS with WAV conversion utilities...
+        // Text to Speech (TTS) using Gemini 2.5 TTS Endpoint
+        async function speakText() {
+            const text = document.getElementById('refinedOutputText').innerText.trim();
+            if (!text) return;
+
+            const ttsBtn = document.getElementById('ttsBtn');
+            const audioContainer = document.getElementById('audioPlayerContainer');
+            const audioPlayer = document.getElementById('aiAudioPlayer');
+
+            ttsBtn.disabled = true;
+            ttsBtn.innerHTML = `<i class="fas fa-spinner animate-spin"></i> Đang dịch âm...`;
+
+            // Prepare Gemini TTS payload
+            const userPrompt = `Hãy đọc to câu phát biểu tự tin sau đây bằng tiếng Việt một cách tự tin, rõ ràng, dứt khoát và biểu cảm: "${text}"`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" } // A smooth informative, clear speaker voice
+                        }
+                    }
+                }
+            };
+
+            const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${globalApiKey || ""}`;
+
+            try {
+                const result = await fetchGeminiAPI(payload, ttsUrl);
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    // Extract rate parameters if available (typically 24000Hz for Kore)
+                    let sampleRate = 24000;
+                    const match = mimeType.match(/rate=(\d+)/);
+                    if (match) {
+                        sampleRate = parseInt(match[1], 10);
+                    }
+
+                    const rawPcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(rawPcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    audioPlayer.src = audioUrl;
+                    audioContainer.classList.remove('hidden');
+                    audioContainer.classList.add('animate-fade-in');
+                    audioPlayer.play();
+                    showToast("Tải giọng đọc AI thành công!", "success");
+                } else {
+                    throw new Error("Không thể trích xuất dữ liệu âm thanh.");
+                }
+            } catch (err) {
+                console.error("TTS conversion error:", err);
+                showToast("Dịch vụ chuyển giọng nói Gemini bận hoặc chưa thể phát âm. Hãy thử lại.", "danger");
+            } finally {
+                ttsBtn.disabled = false;
+                ttsBtn.innerHTML = `<i class="fas fa-volume-up"></i> Nghe đọc (TTS)`;
+            }
+        }
+
+        // Helper: Base64 string decoding to arraybuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper: Convert RAW signed PCM16 data into playable standard WAV container
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            
+            // RIFF identifier
+            writeString(view, 0, 'RIFF');
+            // File length
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            // RIFF type
+            writeString(view, 8, 'WAVE');
+            // Format chunk identifier
+            writeString(view, 12, 'fmt ');
+            // Format chunk length
+            view.setUint32(16, 16, true);
+            // Sample format (raw - 1 for PCM)
+            view.setUint16(20, 1, true);
+            // Channel count (1 for Mono)
+            view.setUint16(22, 1, true);
+            // Sample rate
+            view.setUint32(24, sampleRate, true);
+            // Byte rate (sample rate * block align)
+            view.setUint32(28, sampleRate * 2, true);
+            // Block align (channel count * bytes per sample)
+            view.setUint16(32, 2, true);
+            // Bits per sample
+            view.setUint16(34, 16, true);
+            // Data chunk identifier
+            writeString(view, 36, 'data');
+            // Data chunk length
+            view.setUint32(40, pcm16.length * 2, true);
+
+            // Write actual raw PCM audio data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        // STEAMING_CHUNK: Building simulation chat interaction states...
+        // Dialogue Simulation Management
+        async function startSimulationSession() {
+            const scenario = document.getElementById('simulationScenario').value;
+            const persona = document.getElementById('aiPersona').value;
+            const simChatHistory = document.getElementById('simChatHistory');
+            const simStartBtn = document.getElementById('simStartBtn');
+            const simUserInput = document.getElementById('simUserInput');
+            const simSendBtn = document.getElementById('simSendBtn');
+
+            // Transition UI State
+            simStartBtn.disabled = true;
+            simStartBtn.innerHTML = `<i class="fas fa-spinner animate-spin"></i> Đang kết nối...`;
+            simChatHistory.innerHTML = `<div class="text-center text-slate-400 py-6 italic"><i class="fas fa-spinner animate-spin mr-1.5"></i> Đang khởi tạo kịch bản thực tiễn...</div>`;
+
+            simulationHistory = []; // Clean turn history
+
+            const systemInstruction = `Bạn đóng vai trò là một đối tác tương tác giao tiếp trực tiếp trong bối cảnh: "${scenario}". Bản tính của bạn là "${persona}". Mục tiêu chính của bạn là hỗ trợ một người rụt rè sợ sai tập đưa ra câu trả lời nhẹ nhàng trong môi trường áp lực cực thấp. Hãy mở đầu bằng một câu chào ngắn gọn và đặt một câu hỏi tình huống tự nhiên hoặc một yêu cầu trả lời đơn giản để họ bắt đầu giơ tay phát biểu/chia sẻ. Chỉ nói duy nhất 1-2 câu ngắn, tuyệt đối tôn trọng và có tính khuyến khích, không đưa ra phản hồi quá rắc rối.`;
+            
+            try {
+                const payload = {
+                    contents: [{ role: "user", parts: [{ text: "Hãy đặt câu hỏi đầu tiên dựa trên hướng dẫn bối cảnh hệ thống." }] }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                };
+
+                const result = await fetchGeminiAPI(payload);
+                const botFirstMessage = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (botFirstMessage) {
+                    // Populate initial AI chat bubble
+                    simChatHistory.innerHTML = `
+                        <div class="flex flex-col space-y-1">
+                            <span class="text-[9px] font-bold text-indigo-500 uppercase">Trợ lý phản xạ</span>
+                            <div class="bg-indigo-50 text-indigo-800 p-3 rounded-xl max-w-[85%] self-start shadow-sm font-medium">
+                                ${botFirstMessage}
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Store turn context
+                    simulationHistory.push({ role: "user", parts: [{ text: "Hãy đặt câu hỏi đầu tiên dựa trên hướng dẫn bối cảnh hệ thống." }] });
+                    simulationHistory.push({ role: "model", parts: [{ text: botFirstMessage }] });
+
+                    // Enable user inputs
+                    simUserInput.disabled = false;
+                    simSendBtn.disabled = false;
+                    simUserInput.focus();
+                } else {
+                    throw new Error("Lỗi nạp kịch bản từ Gemini.");
+                }
+            } catch (err) {
+                showToast("Không thể khởi chạy giả lập kịch bản. Hãy thử lại.", "danger");
+                simChatHistory.innerHTML = `<div class="text-center text-red-500 py-6 text-xs font-semibold"><i class="fas fa-exclamation-triangle mr-1"></i> Không thể kết nối. Thử lại sau.</div>`;
+            } finally {
+                simStartBtn.disabled = false;
+                simStartBtn.innerHTML = `<i class="fas fa-play"></i> Bắt đầu luyện tập`;
+            }
+        }
+
+        async function sendSimulationMessage() {
+            const userInputField = document.getElementById('simUserInput');
+            const text = userInputField.value.trim();
+            if (!text) return;
+
+            const simChatHistory = document.getElementById('simChatHistory');
+            const simSendBtn = document.getElementById('simSendBtn');
+            const scenario = document.getElementById('simulationScenario').value;
+            const persona = document.getElementById('aiPersona').value;
+
+            // Append User Bubble immediately to chat
+            const userBubble = document.createElement('div');
+            userBubble.className = "flex flex-col space-y-1 items-end";
+            userBubble.innerHTML = `
+                <span class="text-[9px] font-bold text-slate-400 uppercase">Bạn (Đang luyện tập)</span>
+                <div class="bg-indigo-600 text-white p-3 rounded-xl max-w-[85%] shadow-sm">
+                    ${text}
+                </div>
+            `;
+            simChatHistory.appendChild(userBubble);
+            simChatHistory.scrollTop = simChatHistory.scrollHeight;
+
+            // Clear Input
+            userInputField.value = "";
+            userInputField.disabled = true;
+            simSendBtn.disabled = true;
+
+            // Create placeholder loading bubble for bot
+            const loadingBubble = document.createElement('div');
+            loadingBubble.id = "simBotLoading";
+            loadingBubble.className = "flex items-center gap-1.5 text-slate-400 italic py-2";
+            loadingBubble.innerHTML = `<i class="fas fa-spinner animate-spin"></i> <span class="text-[10px]">Trợ lý đang suy nghĩ câu trả lời...</span>`;
+            simChatHistory.appendChild(loadingBubble);
+            simChatHistory.scrollTop = simChatHistory.scrollHeight;
+
+            // Prepare dynamic prompt payload
+            simulationHistory.push({ role: "user", parts: [{ text: text }] });
+
+            const systemInstruction = `Bạn đóng vai trò là một đối tác tương tác giao tiếp trực tiếp trong bối cảnh: "${scenario}". Bản tính của bạn là "${persona}". Hãy phân tích đoạn trả lời của người dùng: khen ngợi những nỗ lực nói lên ý kiến của họ một cách chân thực nhất, đưa ra nhận xét ngắn gọn mang tính xây dựng tốt, sau đó đặt thêm một câu hỏi tiếp nối tự nhiên để duy trì mạch đối thoại thoải mái. Đừng tạo ra các yêu cầu phản biện phức tạp làm người dùng thu mình lại. Chỉ viết tối đa 3 câu ngắn.`;
+
+            try {
+                const payload = {
+                    contents: simulationHistory,
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                };
+
+                const result = await fetchGeminiAPI(payload);
+                const botReply = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                // Remove loading element
+                document.getElementById('simBotLoading').remove();
+
+                if (botReply) {
+                    const botBubble = document.createElement('div');
+                    botBubble.className = "flex flex-col space-y-1";
+                    botBubble.innerHTML = `
+                        <span class="text-[9px] font-bold text-indigo-500 uppercase">Trợ lý phản xạ</span>
+                        <div class="bg-indigo-50 text-indigo-800 p-3 rounded-xl max-w-[85%] self-start shadow-sm font-medium">
+                            ${botReply}
+                        </div>
+                    `;
+                    simChatHistory.appendChild(botBubble);
+                    simChatHistory.scrollTop = simChatHistory.scrollHeight;
+
+                    simulationHistory.push({ role: "model", parts: [{ text: botReply }] });
+                } else {
+                    throw new Error("Lỗi phản hồi bot.");
+                }
+            } catch (err) {
+                if (document.getElementById('simBotLoading')) {
+                    document.getElementById('simBotLoading').remove();
+                }
+                showToast("Có lỗi đường truyền khi tải phản hồi từ Gemini.", "danger");
+            } finally {
+                userInputField.disabled = false;
+                simSendBtn.disabled = false;
+                userInputField.focus();
+            }
+        }
+
+        // Support pressing 'Enter' key in simulator input
+        document.getElementById('simUserInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendSimulationMessage();
+            }
+        });
+
+        function resetSimulationSession() {
+            document.getElementById('simChatHistory').innerHTML = `
+                <div class="bg-indigo-50 text-indigo-800 p-3 rounded-xl max-w-[85%] self-start shadow-sm">
+                    Chào bạn! Hãy chọn bối cảnh và nhấp <strong>"Bắt đầu giả lập"</strong> phía dưới. Tôi sẽ hỗ trợ bạn thực hành từng bước một nhé!
+                </div>
+            `;
+            document.getElementById('simUserInput').value = "";
+            document.getElementById('simUserInput').disabled = true;
+            document.getElementById('simSendBtn').disabled = true;
+            simulationHistory = [];
+            showToast("Đã thiết lập lại phiên giả lập.", "indigo");
+        }
+
+        // STEAMING_CHUNK: Managing LocalStorage Confidence Diary persistent storage...
+        // Diary storage management
+        function saveToConfidenceDiary() {
+            const refinedText = document.getElementById('refinedOutputText').innerText.trim();
+            const originalText = document.getElementById('refinerInput').value.trim();
+
+            if (!refinedText) return;
+
+            const entry = {
+                id: Date.now(),
+                original: originalText || "Sắp xếp ngẫu hứng",
+                refined: refinedText,
+                date: new Date().toLocaleDateString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            confidenceDiary.unshift(entry);
+            localStorage.setItem('confidenceDiary', JSON.stringify(confidenceDiary));
+            
+            renderDiary();
+            showToast("Đã lưu phát biểu của bạn vào Nhật ký Tự Tin!", "success");
+        }
+
+        function loadConfidenceDiary() {
+            const data = localStorage.getItem('confidenceDiary');
+            if (data) {
+                try {
+                    confidenceDiary = JSON.parse(data);
+                } catch (e) {
+                    confidenceDiary = [];
+                }
+            }
+            renderDiary();
+        }
+
+        function renderDiary() {
+            const container = document.getElementById('diaryContainer');
+            if (confidenceDiary.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-slate-400 text-xs italic">
+                        Chưa có câu phát biểu nào được lưu trữ. Hãy tinh chỉnh ý tưởng của bạn và nhấn "Lưu nhật ký"!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = confidenceDiary.map(item => `
+                <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl relative space-y-3 shadow-sm hover:border-indigo-200 transition">
+                    <button onclick="deleteDiaryItem(${item.id})" class="absolute top-3 right-3 text-slate-400 hover:text-red-500 transition text-xs">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <div>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase block">${item.date}</span>
+                        <div class="space-y-1.5 mt-1 text-xs leading-relaxed">
+                            <p class="text-slate-400 italic">Nháp ban đầu: "${item.original}"</p>
+                            <p class="text-indigo-950 font-semibold bg-white p-2.5 rounded-lg border border-indigo-50/50">${item.refined}</p>
+                        </div>
+                    </div>
+                    <button onclick="copyDiaryText('${item.refined.replace(/'/g, "\\'")}')" class="text-[10px] text-indigo-600 hover:underline flex items-center gap-1 font-bold">
+                        <i class="fas fa-copy"></i> Sao chép phát biểu
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteDiaryItem(id) {
+            confidenceDiary = confidenceDiary.filter(item => item.id !== id);
+            localStorage.setItem('confidenceDiary', JSON.stringify(confidenceDiary));
+            renderDiary();
+            showToast("Đã xóa phát biểu.", "indigo");
+        }
+
+        function clearConfidenceDiary() {
+            if (confidenceDiary.length === 0) return;
+            confidenceDiary = [];
+            localStorage.removeItem('confidenceDiary');
+            renderDiary();
+            showToast("Đã dọn dẹp sạch nhật ký.", "indigo");
+        }
+
+        function copyDiaryText(text) {
+            // Robust clipboard copy according to developer guidance
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showToast("Đã sao chép câu phát biểu vào khay nhớ tạm!", "success");
+        }
+
+        // STEAMING_CHUNK: Managing scenario and assessment quizzes execution...
+        // ================= SECTION: SCENARIO QUIZZES LOGIC =================
+        function initializeScenarioQuiz() {
+            const container = document.getElementById('scenarioQuizContainer');
+            container.innerHTML = "";
+
+            scenarioQuestions.forEach((q, idx) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.id = `scenario-q-${idx}`;
+                questionDiv.className = `space-y-4 ${idx === 0 ? '' : 'hidden'}`; // Show only first question initially
+
+                questionDiv.innerHTML = `
+                    <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl">
+                        <span class="text-xs font-bold text-indigo-500 uppercase">Tình huống ${idx + 1}</span>
+                        <h4 class="font-extrabold text-slate-800 text-sm md:text-base mt-1">${q.question}</h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="selectScenarioAnswer(${idx}, '${opt.key}', ${opt.isCorrect || false})" id="btn-opt-${idx}-${opt.key}" class="scenario-opt-btn text-left p-4 rounded-xl border border-slate-100 bg-white hover:bg-indigo-50/20 transition-all text-xs md:text-sm font-semibold flex items-start gap-3">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-600 rounded-lg w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 font-bold">${opt.key}</span>
+                                <span class="text-slate-700 mt-0.5">${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="explanation-${idx}" class="hidden p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2 leading-relaxed animate-fade-in">
+                        <span class="font-bold block uppercase" id="expl-title-${idx}">Giải thích:</span>
+                        <p id="expl-text-${idx}" class="text-slate-600"></p>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+            updateScenarioTracker();
+        }
+
+        function selectScenarioAnswer(qIdx, optKey, isCorrect) {
+            // Avoid changing answer if already answered
+            if (selectedScenarioAnswers[qIdx] !== undefined) return;
+
+            selectedScenarioAnswers[qIdx] = optKey;
+            const explanationBox = document.getElementById(`explanation-${qIdx}`);
+            const explanationTitle = document.getElementById(`expl-title-${qIdx}`);
+            const explanationText = document.getElementById(`expl-text-${qIdx}`);
+            
+            // Highlight selected button
+            const options = scenarioQuestions[qIdx].options;
+            options.forEach(opt => {
+                const btn = document.getElementById(`btn-opt-${qIdx}-${opt.key}`);
+                if (opt.key === optKey) {
+                    if (isCorrect) {
+                        btn.className = "scenario-opt-btn text-left p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 transition-all text-xs md:text-sm font-bold flex items-start gap-3";
+                        btn.querySelector('span').className = "bg-emerald-500 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 font-bold";
+                    } else {
+                        btn.className = "scenario-opt-btn text-left p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 transition-all text-xs md:text-sm font-bold flex items-start gap-3";
+                        btn.querySelector('span').className = "bg-red-500 text-white rounded-lg w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 font-bold";
+                    }
+                    
+                    // Reveal answer explanation details
+                    explanationTitle.innerText = isCorrect ? "✨ Lựa chọn cực kỳ thông minh!" : "💡 Phân tích khuyên bạn:";
+                    explanationTitle.className = isCorrect ? "font-bold text-emerald-800 uppercase block" : "font-bold text-slate-800 uppercase block";
+                    explanationText.innerText = opt.desc;
+                    explanationBox.classList.remove('hidden');
+                    explanationBox.className = isCorrect ? "p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl text-xs space-y-2 leading-relaxed animate-fade-in" : "p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-2 leading-relaxed animate-fade-in";
+                } else {
+                    btn.style.opacity = "0.5";
+                }
+            });
+
+            if (isCorrect) {
+                showToast("Chính xác! Lựa chọn tuyệt vời.", "success");
+            } else {
+                showToast("Chưa đúng rồi! Đọc lý giải để học thêm.", "indigo");
+            }
+        }
+
+        function nextScenarioQuestion() {
+            if (selectedScenarioAnswers[currentScenarioIndex] === undefined) {
+                showToast("Bạn cần chọn một đáp án cho câu hỏi này trước nhé!", "warning");
+                return;
+            }
+
+            const currentDiv = document.getElementById(`scenario-q-${currentScenarioIndex}`);
+            currentDiv.classList.add('hidden');
+
+            if (currentScenarioIndex < scenarioQuestions.length - 1) {
+                currentScenarioIndex++;
+                const nextDiv = document.getElementById(`scenario-q-${currentScenarioIndex}`);
+                nextDiv.classList.remove('hidden');
+                nextDiv.classList.add('animate-fade-in');
+                updateScenarioTracker();
+            } else {
+                // End of quiz: Calculate score and show reset option
+                let correctsCount = 0;
+                scenarioQuestions.forEach((q, idx) => {
+                    const ans = selectedScenarioAnswers[idx];
+                    const selectedOpt = q.options.find(opt => opt.key === ans);
+                    if (selectedOpt && selectedOpt.isCorrect) correctsCount++;
+                });
+
+                // Display score inside tracker and container
+                const container = document.getElementById('scenarioQuizContainer');
+                container.innerHTML = `
+                    <div class="p-8 bg-slate-50 rounded-2xl text-center space-y-6 animate-fade-in">
+                        <div class="text-4xl">🏆</div>
+                        <div class="space-y-2">
+                            <h4 class="font-extrabold text-xl text-slate-800">Hoàn Thành Trắc Nghiệm Phản Xạ</h4>
+                            <p class="text-sm text-slate-500">Bạn đã hoàn thành chính xác <strong class="text-indigo-600">${correctsCount} / 5</strong> tình huống xử lý thực tế.</p>
+                        </div>
+                        <div class="w-full max-w-xs mx-auto bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-indigo-600 h-full rounded-full" style="width: ${correctsCount * 20}%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">Đến lớp học hoặc làm việc nhóm thường xuyên hơn để áp dụng thực tế các tư duy đúng đắn này nhé!</p>
+                        <button onclick="resetScenarioQuiz()" class="bg-slate-900 text-white font-bold px-6 py-2 rounded-lg hover:bg-slate-800 transition text-xs">Thực hiện lại từ đầu</button>
+                    </div>
+                `;
+                document.getElementById('scenarioNextBtn').classList.add('hidden');
+                document.getElementById('scenarioQuizTracker').innerText = "Trắc nghiệm hoàn tất!";
+            }
+        }
+
+        function updateScenarioTracker() {
+            document.getElementById('scenarioQuizTracker').innerText = `Câu hỏi ${currentScenarioIndex + 1} / ${scenarioQuestions.length}`;
+        }
+
+        function resetScenarioQuiz() {
+            currentScenarioIndex = 0;
+            selectedScenarioAnswers = {};
+            document.getElementById('scenarioNextBtn').classList.remove('hidden');
+            initializeScenarioQuiz();
+        }
+
+        // STEAMING_CHUNK: Processing assessment scores and circular progression...
+        // ================= SECTION: CONFIDENCE ASSESSMENT LOGIC =================
+        function initializeAssessmentQuiz() {
+            const container = document.getElementById('assessmentQuizContainer');
+            container.innerHTML = "";
+
+            assessmentQuestions.forEach((q, idx) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = "space-y-3";
+                questionDiv.innerHTML = `
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm flex gap-2"><span class="text-pink-500">${idx + 1}.</span> ${q.question}</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                        ${q.options.map(opt => `
+                            <button onclick="selectAssessmentAnswer(${idx}, ${opt.score}, '${opt.type}')" id="btn-assess-${idx}-${opt.score}" class="assess-opt-btn text-left p-3 rounded-xl border border-slate-100 bg-white hover:bg-pink-50/20 transition-all text-xs font-semibold leading-normal flex items-start gap-2">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-500 rounded-md w-5 h-5 flex items-center justify-center text-[10px] flex-shrink-0 font-bold">${opt.text.split('.')[0]}</span>
+                                <span class="text-slate-600 mt-0.5">${opt.text.substring(3)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectAssessmentAnswer(qIdx, score, type) {
+            // Keep record of selected assessment answers
+            selectedAssessmentAnswers[qIdx] = { score, type };
+
+            // Highlight chosen item in this block, dim others
+            const options = [1, 2, 3];
+            options.forEach(optScore => {
+                const btn = document.getElementById(`btn-assess-${qIdx}-${optScore}`);
+                if (optScore === score) {
+                    btn.className = "assess-opt-btn text-left p-3 rounded-xl border border-pink-200 bg-pink-50 text-pink-800 transition-all text-xs font-bold leading-normal flex items-start gap-2";
+                    btn.querySelector('span').className = "bg-pink-500 text-white rounded-md w-5 h-5 flex items-center justify-center text-[10px] flex-shrink-0 font-bold";
+                    btn.style.opacity = "1";
+                } else {
+                    btn.className = "assess-opt-btn text-left p-3 rounded-xl border border-slate-100 bg-white hover:bg-pink-50/20 transition-all text-xs font-semibold leading-normal flex items-start gap-2";
+                    btn.querySelector('span').className = "bg-slate-100 border border-slate-200 text-slate-500 rounded-md w-5 h-5 flex items-center justify-center text-[10px] flex-shrink-0 font-bold";
+                    btn.style.opacity = "0.5";
+                }
+            });
+        }
+
+        function calculateAssessmentResult() {
+            // Verify all answers selected
+            let answeredCount = 0;
+            for (let i = 0; i < assessmentQuestions.length; i++) {
+                if (selectedAssessmentAnswers[i] !== undefined) answeredCount++;
+            }
+
+            if (answeredCount < assessmentQuestions.length) {
+                showToast("Vui lòng trả lời đầy đủ tất cả 4 câu khảo sát trước nhé!", "warning");
+                return;
+            }
+
+            // Calculations
+            let totalScore = 0;
+            let shyScore = 0;
+            let confidentScore = 0;
+
+            for (let i = 0; i < assessmentQuestions.length; i++) {
+                const ans = selectedAssessmentAnswers[i];
+                totalScore += ans.score;
+                if (ans.type === "shy") shyScore++;
+                if (ans.type === "confident") confidentScore++;
+            }
+
+            // Convert to base 100 percentage metric
+            const maxPossible = assessmentQuestions.length * 3; // 4 * 3 = 12
+            const percentage = Math.round((totalScore / maxPossible) * 100);
+
+            // Display panel
+            const panel = document.getElementById('assessmentResultPanel');
+            panel.classList.remove('hidden');
+            panel.classList.add('animate-fade-in');
+
+            // Render status texts
+            const statusTitle = document.getElementById('assessmentStatusTitle');
+            const statusDesc = document.getElementById('assessmentStatusDesc');
+            const detailedFeedback = document.getElementById('assessmentStatusDetailedFeedback');
+
+            let title = "";
+            let desc = "";
+            let feedback = "";
+
+            if (percentage >= 80) {
+                title = "Bạn có chỉ số Tự Tin rất cao! ✨";
+                desc = "Bạn sẵn sàng bộc lộ tiếng nói, không lo sợ phán xét xung quanh.";
+                feedback = "Thật tuyệt vời! Bản thân bạn đã mang tư duy tích cực và can đảm lớn. Đừng quên sử dụng 'Phòng Luyện AI' để liên tục rèn luyện kỹ năng diễn đạt xuất sắc hơn trước các đám đông phức tạp hoặc thuyết trình dự án lớn.";
+            } else if (percentage >= 50) {
+                title = "Bạn đang ở trạng thái Cân bằng - Khá tốt 🌱";
+                desc = "Bạn có ý thức muốn giơ tay chia sẻ nhưng đôi khi còn lưỡng lự lo âu.";
+                feedback = "Bạn đang sở hữu tiềm năng bứt phá rất lớn! Nỗi lo sợ thỉnh thoảng kéo chân bạn lại. Để tăng tốc bước lên mức tự tin hoàn toàn, bạn hãy cam kết tham gia mục tiêu 'Mỗi tuần phát biểu ít nhất 1 lần' kết quả rèn luyện sẽ cải thiện rõ rệt từng ngày.";
+            } else {
+                title = "Bạn đang bị chi phối bởi tâm lý Tự ti - Rụt rè 🧠";
+                desc = "Nỗi sợ nói sai và thói quen tránh né khiến bạn luôn chọn im lặng an toàn.";
+                feedback = "Đừng nản lòng nhé! Trạng thái này cực kỳ phổ biến và hoàn toàn cải thiện được. Bạn lo sợ chỉ vì chưa tìm ra phương pháp đúng và chưa có không gian thực hành an toàn. Hãy tập hít thở đều, tận dụng công cụ 'Sắp xếp ý tưởng AI' của BeBold! để chuẩn bị sẵn nội dung trước mỗi giờ học. Có AI đồng hành, bạn sẽ cảm thấy an tâm và tự tin hơn rất nhiều!";
+            }
+
+            statusTitle.innerText = title;
+            statusDesc.innerText = desc;
+            detailedFeedback.innerText = feedback;
+
+            // Trigger circular svg animation
+            const circle = document.getElementById('circularProgressStroke');
+            const text = document.getElementById('circularProgressText');
+            
+            // Formula for circle circumference: 2 * PI * r = 2 * 3.1416 * 50 = 314.16
+            const circumference = 314.16;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            text.innerText = `${percentage}%`;
+
+            // Auto scroll to results smoothly
+            panel.scrollIntoView({ behavior: 'smooth' });
+            showToast("Đã phân tích chỉ số tự tin hoàn thành!", "success");
+        }
+
+        // ================= SECTION: CORE UTILITIES & STYLISH TOASTS =================
+        function updateConfidenceStats() {
+            // Read solutions checkboxes to set baseline confidence score indicator
+            updateSolutionProgress();
+        }
+
+        function showToast(message, type = "indigo") {
+            const container = document.getElementById('toastContainer');
+            
+            // Set styles based on type
+            let bg = "bg-slate-900";
+            let icon = "fa-info-circle";
+            if (type === "success") { bg = "bg-emerald-600"; icon = "fa-check-circle"; }
+            if (type === "warning") { bg = "bg-amber-600"; icon = "fa-exclamation-triangle"; }
+            if (type === "danger") { bg = "bg-rose-600"; icon = "fa-times-circle"; }
+            if (type === "indigo") { bg = "bg-indigo-600"; icon = "fa-seedling"; }
+
+            const toast = document.createElement('div');
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-semibold pointer-events-auto transform translate-y-5 opacity-0 transition-all duration-300 max-w-sm`;
+            toast.innerHTML = `
+                <i class="fas ${icon} text-sm flex-shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-5', 'opacity-0');
+            }, 50);
+
+            // Animate Out & Destroy
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'scale-90');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // Optional API Override Modal Management
+        function toggleApiModal() {
+            const modal = document.getElementById('apiKeyModal');
+            const modalBody = document.getElementById('apiKeyModalBody');
+            
+            if (modal.classList.contains('opacity-0')) {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalBody.classList.remove('scale-95');
+                modalBody.classList.add('scale-100');
+                
+                // Prefill user key if saved
+                const localKey = localStorage.getItem('userGeminiApiKey');
+                if (localKey) {
+                    document.getElementById('userApiKeyInput').value = localKey;
+                }
+            } else {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalBody.classList.remove('scale-100');
+                modalBody.classList.add('scale-95');
+            }
+        }
+
+        function saveCustomApiKey() {
+            const key = document.getElementById('userApiKeyInput').value.trim();
+            if (key) {
+                globalApiKey = key;
+                localStorage.setItem('userGeminiApiKey', key);
+                showToast("Đã thiết lập API Key cá nhân của bạn thành công!", "success");
+            } else {
+                globalApiKey = "";
+                localStorage.removeItem('userGeminiApiKey');
+                showToast("Đã xóa API Key cá nhân. Sẽ dùng mặc định.", "indigo");
+            }
+            toggleApiModal();
+        }
+    </script>
+</body>
+</html>
